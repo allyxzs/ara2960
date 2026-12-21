@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2960 · Host · Neighborhood</title><meta name="description" content="Know your corner of the city">
+<style>
+:root{--c:#0369a1;--soft:#f0f9ff}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.bar{height:14px;background:#e7e5e4;border-radius:7px;overflow:hidden}.bar div{height:100%;background:var(--c)}
+</style></head><body class="layout0">
+<header><div class="icon">🏘️</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="neighborhood"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 2960 · <a href="https://allyxzs.github.io/ara2999/" id="home"></a></footer>
+<script>
+const D={"num": 2960, "role": 0, "theme": "neighborhood", "kind": "log", "content": {"facts": [{"en": "A comfortable walking pace covers roughly 80 meters per minute, so 500 meters takes about six minutes on foot.", "es": "Un ritmo cómodo de caminata cubre unos 80 metros por minuto, así que 500 metros llevan unos seis minutos a pie.", "pt": "Um ritmo confortável de caminhada cobre cerca de 80 metros por minuto, então 500 metros levam uns seis minutos a pé."}, {"en": "Knowing nearby services, from pharmacies to locksmiths, saves time and stress when something urgent happens.", "es": "Conocer los servicios cercanos, de la farmacia al cerrajero, ahorra tiempo y estrés cuando surge una urgencia.", "pt": "Conhecer os serviços próximos, da farmácia ao chaveiro, economiza tempo e estresse quando surge uma urgência."}, {"en": "Parks and squares offer free space to exercise, meet neighbors and cool down on hot days under the trees.", "es": "Los parques y plazas ofrecen espacio gratuito para ejercitarse, encontrarse con vecinos y refrescarse en días calurosos a la sombra de los árboles.", "pt": "Parques e praças oferecem espaço gratuito para se exercitar, encontrar vizinhos e refrescar-se em dias quentes à sombra das árvores."}, {"en": "Local shops often know regulars by name and may extend small courtesies, like holding an item or delivering nearby.", "es": "Las tiendas del barrio suelen conocer a los clientes por su nombre y pueden hacer pequeños favores, como guardar un artículo o entregar cerca.", "pt": "Lojas do bairro costumam conhecer os clientes pelo nome e podem fazer pequenas gentilezas, como reservar um item ou entregar por perto."}, {"en": "Good lighting, sidewalks and crosswalks make walking safer; report broken streetlights to your city services.", "es": "La buena iluminación, las aceras y los cruces peatonales hacen más segura la caminata; avisa al ayuntamiento de farolas apagadas.", "pt": "Boa iluminação, calçadas e faixas de pedestres tornam a caminhada mais segura; avise a prefeitura sobre postes apagados."}, {"en": "Greeting neighbors and joining local groups builds trust and a support network for everyday needs and emergencies.", "es": "Saludar a los vecinos y participar en grupos locales crea confianza y una red de apoyo para el día a día y las emergencias.", "pt": "Cumprimentar vizinhos e participar de grupos locais cria confiança e uma rede de apoio para o dia a dia e emergências."}], "items": [{"amount": 400, "detail": {"en": "Fresh bread daily and a friendly first stop of the morning; ideal within a short walk.", "es": "Pan fresco cada día y una primera parada agradable de la mañana; ideal a una caminata corta.", "pt": "Pão fresco todo dia e uma primeira parada simpática da manhã; ideal a uma caminhada curta."}, "name": {"en": "Bakery", "es": "Panadería", "pt": "Padaria"}}, {"amount": 600, "detail": {"en": "Medicines, first aid and health advice nearby matter most when someone feels ill at night.", "es": "Medicinas, primeros auxilios y consejo de salud cerca importan más cuando alguien se siente mal de noche.", "pt": "Remédios, primeiros socorros e orientação de saúde por perto importam mais quando alguém passa mal à noite."}, "name": {"en": "Pharmacy", "es": "Farmacia", "pt": "Farmácia"}}, {"amount": 800, "detail": {"en": "Free space for walks, exercise, children and dogs, plus shade and cleaner air.", "es": "Espacio gratuito para paseos, ejercicio, niños y perros, además de sombra y aire más limpio.", "pt": "Espaço gratuito para caminhadas, exercício, crianças e cães, além de sombra e ar mais limpo."}, "name": {"en": "Park or square", "es": "Parque o plaza", "pt": "Parque ou praça"}}, {"amount": 700, "detail": {"en": "Everyday food close by means fewer car trips and fresher ingredients more often.", "es": "Comida diaria cerca significa menos viajes en coche e ingredientes frescos más a menudo.", "pt": "Comida do dia a dia por perto significa menos viagens de carro e ingredientes frescos com mais frequência."}, "name": {"en": "Grocery store / market", "es": "Mercado / tienda de comestibles", "pt": "Mercado / mercearia"}}, {"amount": 500, "detail": {"en": "Knowing routes and schedules nearby makes the whole city easier to reach without a car.", "es": "Conocer rutas y horarios cerca facilita llegar a toda la ciudad sin coche.", "pt": "Conhecer linhas e horários por perto facilita chegar a toda a cidade sem carro."}, "name": {"en": "Bus stop or metro station", "es": "Parada de autobús o estación de metro", "pt": "Ponto de ônibus ou estação de metrô"}}, {"amount": 1000, "detail": {"en": "Knowing where to get basic care and vaccines before you need them avoids panic later.", "es": "Saber dónde recibir atención básica y vacunas antes de necesitarlas evita el pánico después.", "pt": "Saber onde buscar atendimento básico e vacinas antes de precisar evita desespero depois."}, "name": {"en": "Health clinic", "es": "Centro de salud / clínica", "pt": "Posto de saúde / clínica"}}], "name": {"en": "Neighborhood", "es": "Vecindario", "pt": "Vizinhança"}, "quiz": [{"answer": 1, "options": [{"en": "About 1 minute", "es": "Cerca de 1 minuto", "pt": "Cerca de 1 minuto"}, {"en": "About 6 minutes", "es": "Cerca de 6 minutos", "pt": "Cerca de 6 minutos"}, {"en": "About 30 minutes", "es": "Cerca de 30 minutos", "pt": "Cerca de 30 minutos"}], "q": {"en": "About how long does it take to walk 500 meters at a comfortable pace?", "es": "¿Cuánto se tarda, más o menos, en caminar 500 metros a ritmo cómodo?", "pt": "Quanto tempo leva, mais ou menos, caminhar 500 metros em ritmo confortável?"}}, {"answer": 0, "options": [{"en": "It saves time in an urgent need", "es": "Ahorra tiempo ante una necesidad urgente", "pt": "Economiza tempo numa necessidade urgente"}, {"en": "Pharmacies replace doctors", "es": "Las farmacias sustituyen a los médicos", "pt": "Farmácias substituem médicos"}, {"en": "It lowers your rent", "es": "Reduce tu alquiler", "pt": "Reduz o seu aluguel"}], "q": {"en": "Why know where the nearest pharmacy is?", "es": "¿Por qué saber dónde está la farmacia más cercana?", "pt": "Por que saber onde fica a farmácia mais próxima?"}}, {"answer": 2, "options": [{"en": "Walking while looking at the phone", "es": "Caminar mirando el celular", "pt": "Caminhar olhando o celular"}, {"en": "Dark, empty streets", "es": "Calles oscuras y vacías", "pt": "Ruas escuras e vazias"}, {"en": "Good lighting, sidewalks and crosswalks", "es": "Buena iluminación, aceras y cruces peatonales", "pt": "Boa iluminação, calçadas e faixas de pedestres"}], "q": {"en": "What makes walking in the neighborhood safer?", "es": "¿Qué hace más segura la caminata por el barrio?", "pt": "O que torna a caminhada no bairro mais segura?"}}], "tagline": {"en": "Know your corner of the city", "es": "Conoce tu rincón de la ciudad", "pt": "Conheça o seu pedaço da cidade"}, "terms": [{"def": {"en": "How easy and pleasant it is to reach daily places on foot in an area.", "es": "Qué tan fácil y agradable es llegar a pie a los lugares diarios en una zona.", "pt": "O quanto é fácil e agradável chegar a pé aos lugares do dia a dia numa região."}, "term": {"en": "Walkability", "es": "Caminabilidad", "pt": "Caminhabilidade"}}, {"def": {"en": "The group of buildings surrounded by streets, a handy unit for giving directions.", "es": "El conjunto de edificios rodeado de calles, una unidad práctica para dar indicaciones.", "pt": "O conjunto de construções cercado por ruas, unidade prática para dar direções."}, "term": {"en": "Block", "es": "Manzana", "pt": "Quarteirão"}}, {"def": {"en": "Small shops and services in the neighborhood, run by people who live nearby.", "es": "Pequeñas tiendas y servicios del barrio, atendidos por quienes viven cerca.", "pt": "Pequenas lojas e serviços do bairro, tocados por quem mora por perto."}, "term": {"en": "Local commerce", "es": "Comercio local", "pt": "Comércio local"}}, {"def": {"en": "Places open to everyone, like squares, parks and sidewalks.", "es": "Lugares abiertos a todos, como plazas, parques y aceras.", "pt": "Lugares abertos a todos, como praças, parques e calçadas."}, "term": {"en": "Public space", "es": "Espacio público", "pt": "Espaço público"}}], "unit": {"en": "m", "es": "m", "pt": "m"}}, "str": {"en": {"facts": "Home facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Theme tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "total": "Total", "selected": "Selected", "glossary": "Key terms", "servings": "Servings / guests", "scaled": "Scaled amounts", "width": "Room width (m)", "length": "Room length (m)", "area": "Room area (m²):", "piece": "Piece", "share": "of the room", "lux": "Target light (lux)", "lumens": "Lumens needed (approx.):", "wake": "Wake-up time", "bedtimes": "Suggested bedtimes (90-min cycles + ~14 min to fall asleep):", "cycles": "cycles", "add": "Add", "item": "Item", "qty": "Qty", "price": "Price each", "records": "My records", "remove": "Remove", "grandTotal": "Estimated total:", "reference": "Reference list", "volume": "Home volume to pack (m³)", "boxVol": "Box volume (m³)", "boxes": "Boxes needed (approx.):", "goal": "Savings goal (BRL)", "months": "Months", "monthly": "Save per month:", "pagesLeft": "Pages left", "pagesDay": "Pages per day", "days": "Days to finish:", "finish": "Finish date (approx.):", "plan": "My plan", "generate": "Generate", "checklist": "Checklist", "logTitle": "Title", "logDetail": "Detail"}, "pt": {"facts": "Fatos da casa", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta do tema", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "total": "Total", "selected": "Selecionado", "glossary": "Termos-chave", "servings": "Porções / convidados", "scaled": "Quantidades ajustadas", "width": "Largura do cômodo (m)", "length": "Comprimento do cômodo (m)", "area": "Área do cômodo (m²):", "piece": "Móvel", "share": "do cômodo", "lux": "Luz desejada (lux)", "lumens": "Lúmens necessários (aprox.):", "wake": "Hora de acordar", "bedtimes": "Horários sugeridos para dormir (ciclos de 90 min + ~14 min para adormecer):", "cycles": "ciclos", "add": "Adicionar", "item": "Item", "qty": "Qtd.", "price": "Preço unitário", "records": "Meus registros", "remove": "Remover", "grandTotal": "Total estimado:", "reference": "Lista de referência", "volume": "Volume a embalar (m³)", "boxVol": "Volume da caixa (m³)", "boxes": "Caixas necessárias (aprox.):", "goal": "Meta de economia (R$)", "months": "Meses", "monthly": "Guardar por mês:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por dia", "days": "Dias para terminar:", "finish": "Data de término (aprox.):", "plan": "Meu plano", "generate": "Gerar", "checklist": "Checklist", "logTitle": "Título", "logDetail": "Detalhe"}, "es": {"facts": "Datos del hogar", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta del tema", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "total": "Total", "selected": "Seleccionado", "glossary": "Términos clave", "servings": "Porciones / invitados", "scaled": "Cantidades ajustadas", "width": "Ancho de la habitación (m)", "length": "Largo de la habitación (m)", "area": "Área de la habitación (m²):", "piece": "Mueble", "share": "de la habitación", "lux": "Luz deseada (lux)", "lumens": "Lúmenes necesarios (aprox.):", "wake": "Hora de despertar", "bedtimes": "Horarios sugeridos para dormir (ciclos de 90 min + ~14 min para dormirse):", "cycles": "ciclos", "add": "Añadir", "item": "Artículo", "qty": "Cant.", "price": "Precio unitario", "records": "Mis registros", "remove": "Quitar", "grandTotal": "Total estimado:", "reference": "Lista de referencia", "volume": "Volumen a embalar (m³)", "boxVol": "Volumen de la caja (m³)", "boxes": "Cajas necesarias (aprox.):", "goal": "Meta de ahorro (BRL)", "months": "Meses", "monthly": "Ahorrar por mes:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por día", "days": "Días para terminar:", "finish": "Fecha de fin (aprox.):", "plan": "Mi plan", "generate": "Generar", "checklist": "Lista", "logTitle": "Título", "logDetail": "Detalle"}}, "toolTitle": {"en": "Neighborhood log", "pt": "Registro da vizinhança", "es": "Registro del barrio"}, "roleNames": {"en": "Host", "pt": "Anfitrião", "es": "Anfitrión"}};
+const NS='ara2960:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+function glossary(){return `<h3>${S().glossary}</h3>`+C().terms.map(t=>`<div class="card"><strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</div>`).join('')}
+function reference(){return `<h3>${S().reference}</h3>`+C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='scale'){
+  const base=C().base||1;
+  el.innerHTML=`<label>${S().servings} <input id="n" type="number" value="${base}" min="1"></label><h3>${S().scaled}</h3><div id="out"></div>`+glossary();
+  const upd=()=>{const f=Math.max(1,+$('n').value||base)/base;
+   $('out').innerHTML=C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong>: ${num(i.amount*f)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')};
+  $('n').oninput=upd;upd();
+ }
+ else if(k==='checklist'){
+  const done=JSON.parse(localStorage.getItem(NS+'plan')||'[]');
+  el.innerHTML=`<h3>${S().checklist}</h3>`+C().items.map((i,x)=>`<label><input type="checkbox" class="ck" value="${x}" ${done.includes(x)?'checked':''}> <strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></label>`).join('')+
+  `<div class="bar"><div id="bar" style="width:0%"></div></div><p id="tot"></p><button id="gen">${S().generate}</button><div class="card" id="out"></div>`+glossary();
+  const upd=()=>{const sel=[...el.querySelectorAll('.ck:checked')];const tot=sel.reduce((a,y)=>a+C().items[y.value].amount,0);
+   $('bar').style.width=(sel.length/C().items.length*100)+'%';
+   $('tot').textContent=S().selected+': '+sel.length+'/'+C().items.length+' · '+S().total+': '+num(tot)+' '+C().unit[lang];
+   localStorage.setItem(NS+'plan',JSON.stringify(sel.map(y=>+y.value)))};
+  el.querySelectorAll('.ck').forEach(x=>x.onchange=upd);upd();
+  $('gen').onclick=()=>{const sel=[...el.querySelectorAll('.ck:checked')].map(y=>C().items[y.value].name[lang]);
+   $('out').textContent=S().plan+': '+(sel.join(' → ')||'—')};
+ }
+ else if(k==='area'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} m²)</option>`).join('')}</select></label>
+  <div class="card" id="info"></div><p id="out"></p><div class="bar"><div id="bar" style="width:0%"></div></div>`+reference()+glossary();
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);const i=C().items[$('sel').value];
+   const pct=Math.min(100,i.amount/area*100);$('bar').style.width=pct+'%';
+   $('info').innerHTML=`<strong>${escH(i.name[lang])}</strong><br><small>${escH(i.detail[lang])}</small>`;
+   $('out').textContent=S().area+' '+num(area)+' · '+i.name[lang]+' = '+num(pct)+'% '+S().share};
+  ['w','l','sel'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='lumens'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} lux)</option>`).join('')}</select></label>
+  <label>${S().lux} <input id="lux" type="number" value="300" min="10" step="10"></label><p id="out"></p>`+reference()+glossary();
+  $('sel').onchange=()=>{$('lux').value=C().items[$('sel').value].amount;upd()};
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);
+   $('out').textContent=S().area+' '+num(area)+' · '+S().lumens+' '+num(Math.round(area*Math.max(10,+$('lux').value)))};
+  ['w','l','lux'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='sleep'){
+  el.innerHTML=`<label>${S().wake} <input id="wake" type="time" value="07:00"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const [h,m]=($('wake').value||'07:00').split(':').map(Number);const wake=h*60+m;
+   const opts=[6,5,4].map(c=>{let t=(wake-c*90-14)%1440;if(t<0)t+=1440;
+    return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+' ('+c+' '+S().cycles+')'});
+   $('out').textContent=S().bedtimes+' '+opts.join(' · ')};
+  $('wake').oninput=upd;upd();
+ }
+ else if(k==='shopping'){
+  el.innerHTML=`<label>${S().item} <input id="t1"></label><label>${S().qty} <input id="t2" type="number" value="1" min="1"></label>
+  <label>${S().price} <input id="t3" type="number" value="0" min="0" step="0.01"></label><button id="add">${S().add}</button>
+  <h3>${S().records}</h3><ul id="list"></ul><p id="tot"></p>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> × ${r.q} — ${num(r.q*r.p)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('tot').textContent=S().grandTotal+' '+num(a.reduce((s,r)=>s+r.q*r.p,0));
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'shop',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   a.push({t:$('t1').value,q:Math.max(1,+$('t2').value||1),p:Math.max(0,+$('t3').value||0)});
+   localStorage.setItem(NS+'shop',JSON.stringify(a));$('t1').value='';draw()};
+  draw();
+ }
+ else if(k==='log'){
+  el.innerHTML=`<label>${S().logTitle} <input id="t1"></label><label>${S().logDetail} <input id="t2"></label>
+  <button id="add">${S().add}</button><h3>${S().records}</h3><ul id="list"></ul>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> — ${escH(r.d)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'log',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   a.push({t:$('t1').value,d:$('t2').value});localStorage.setItem(NS+'log',JSON.stringify(a));$('t1').value=$('t2').value='';draw()};
+  draw();
+ }
+ else if(k==='boxes'){
+  el.innerHTML=`<label>${S().volume} <input id="vol" type="number" value="6" min="0.1" step="0.1"></label>
+  <label>${S().boxVol} <input id="bv" type="number" value="0.06" min="0.01" step="0.01"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().boxes+' '+Math.ceil(Math.max(0.1,+$('vol').value)/Math.max(0.01,+$('bv').value))};
+  $('vol').oninput=upd;$('bv').oninput=upd;upd();
+ }
+ else if(k==='savings'){
+  el.innerHTML=`<label>${S().goal} <input id="goal" type="number" value="3000" min="1"></label>
+  <label>${S().months} <input id="mo" type="number" value="12" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().monthly+' '+num(Math.max(1,+$('goal').value)/Math.max(1,+$('mo').value))};
+  $('goal').oninput=upd;$('mo').oninput=upd;upd();
+ }
+ else if(k==='reading'){
+  el.innerHTML=`<label>${S().pagesLeft} <input id="pl" type="number" value="240" min="1"></label>
+  <label>${S().pagesDay} <input id="pd" type="number" value="20" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const days=Math.ceil(Math.max(1,+$('pl').value)/Math.max(1,+$('pd').value));
+   const d=new Date(Date.now()+days*86400000);
+   $('out').textContent=S().days+' '+days+' · '+S().finish+' '+d.toLocaleDateString()};
+  $('pl').oninput=upd;$('pd').oninput=upd;upd();
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
